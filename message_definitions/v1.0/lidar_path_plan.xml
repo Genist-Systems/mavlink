@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<mavlink>
+    <include>common.xml</include>
+    <version>2</version>
+
+    <messages>
+        <message id="20001" name="LIDAR_PATH_PLAN_STATE">
+		<description>Aircraft state information</description>
+
+		<!-- Position -->
+		<field type="float" name="x">X Position (North) in meters</field>
+		<field type="float" name="y">Y Position (East) in meters</field>
+		<field type="float" name="z">Z Position (Down) in meters</field>
+
+		<!-- Validity flags -->
+		<field type="uint8_t" name="xy_valid">XY valid flag</field>
+		<field type="uint8_t" name="z_valid">Z valid flag</field>
+		<field type="uint8_t" name="v_xy_valid">Velocity XY valid flag</field>
+		<field type="uint8_t" name="v_z_valid">Velocity Z valid flag</field>
+
+		<!-- Velocity -->
+		<field type="float" name="vx">Velocity X (m/s)</field>
+		<field type="float" name="vy">Velocity Y (m/s)</field>
+		<field type="float" name="vz">Velocity Z (m/s)</field>
+
+		<!-- Orientation -->
+		<field type="float[4]" name="q">Attitude quaternion</field>
+		<field type="float" name="rollspeed">Roll rate (rad/s)</field>
+		<field type="float" name="pitchspeed">Pitch rate (rad/s)</field>
+		<field type="float" name="yawspeed">Yaw rate (rad/s)</field>
+
+		<!-- Timestamps -->
+		<field type="uint64_t" name="timestamp_local_position">Timestamp for local position (μs)</field>
+		<field type="uint64_t" name="timestamp_attitude">Timestamp for attitude (μs)</field>
+		<field type="uint64_t" name="timestamp_angular_velocity">Timestamp for angular velocity (μs)</field>
+
+		<!-- Global Reference -->
+		<field type="uint64_t" name="ref_timestamp">Reference timestamp (μs)</field>
+		<field type="float" name="ref_lat">Reference latitude (deg)</field>
+		<field type="float" name="ref_lon">Reference longitude (deg)</field>
+		<field type="float" name="ref_alt">Reference altitude (m)</field>
+		</message>
+
+	<message id="20002" name="LIDAR_PATH_SETPOINTS">
+		<description>Complete path planning setpoints</description>
+
+		<!-- Previous Setpoint -->
+		<field type="float" name="prev_vx">Previous velocity X in m/s</field>
+		<field type="float" name="prev_vy">Previous velocity Y in m/s</field>
+		<field type="float" name="prev_vz">Previous velocity Z in m/s</field>
+		<field type="float" name="prev_lat">Previous latitude (degrees)</field>
+		<field type="float" name="prev_lon">Previous longitude (degrees)</field>
+		<field type="float" name="prev_alt">Previous altitude AMSL (meters)</field>
+		<field type="float" name="prev_yaw">Previous yaw angle (rad)</field>
+		<field type="float" name="prev_yawspeed">Previous yaw rate (rad/s)</field>
+		<field type="float" name="prev_loiter_radius">Previous loiter radius (meters)</field>
+		<field type="float" name="prev_acceptance_radius">Previous waypoint acceptance radius (meters)</field>
+		<field type="float" name="prev_cruising_speed">Previous cruising speed (m/s)</field>
+		<field type="float" name="prev_cruising_throttle">Previous cruising throttle (0-1)</field>
+		<field type="uint8_t" name="prev_type">Previous setpoint type</field>
+		<field type="uint8_t" name="prev_valid">Previous setpoint valid flag</field>
+		<field type="uint8_t" name="prev_yaw_valid">Previous yaw valid flag</field>
+		<field type="uint8_t" name="prev_yawspeed_valid">Previous yaw rate valid flag</field>
+		<field type="uint8_t" name="prev_loiter_ccw">Previous loiter direction (1=CCW)</field>
+		<field type="uint8_t" name="prev_gliding_enabled">Previous gliding enabled flag</field>
+		<field type="uint8_t" name="prev_disable_weather_vane">Disable weather vane for previous setpoint</field>
+
+		<!-- Current Setpoint -->
+		<field type="float" name="curr_vx">Current velocity X in m/s</field>
+		<field type="float" name="curr_vy">Current velocity Y in m/s</field>
+		<field type="float" name="curr_vz">Current velocity Z in m/s</field>
+		<field type="float" name="curr_lat">Current latitude (degrees)</field>
+		<field type="float" name="curr_lon">Current longitude (degrees)</field>
+		<field type="float" name="curr_alt">Current altitude AMSL (meters)</field>
+		<field type="float" name="curr_yaw">Current yaw angle (rad)</field>
+		<field type="float" name="curr_yawspeed">Current yaw rate (rad/s)</field>
+		<field type="float" name="curr_loiter_radius">Current loiter radius (meters)</field>
+		<field type="float" name="curr_acceptance_radius">Current waypoint acceptance radius (meters)</field>
+		<field type="float" name="curr_cruising_speed">Current cruising speed (m/s)</field>
+		<field type="float" name="curr_cruising_throttle">Current cruising throttle (0-1)</field>
+		<field type="uint8_t" name="curr_type">Current setpoint type</field>
+		<field type="uint8_t" name="curr_valid">Current setpoint valid flag</field>
+		<field type="uint8_t" name="curr_yaw_valid">Current yaw valid flag</field>
+		<field type="uint8_t" name="curr_yawspeed_valid">Current yaw rate valid flag</field>
+		<field type="uint8_t" name="curr_loiter_ccw">Current loiter direction (1=CCW)</field>
+		<field type="uint8_t" name="curr_gliding_enabled">Current gliding enabled flag</field>
+		<field type="uint8_t" name="curr_disable_weather_vane">Disable weather vane for current setpoint</field>
+
+		<!-- Next Setpoint -->
+		<field type="float" name="next_vx">Next velocity X in m/s</field>
+		<field type="float" name="next_vy">Next velocity Y in m/s</field>
+		<field type="float" name="next_vz">Next velocity Z in m/s</field>
+		<field type="float" name="next_lat">Next latitude (degrees)</field>
+		<field type="float" name="next_lon">Next longitude (degrees)</field>
+		<field type="float" name="next_alt">Next altitude AMSL (meters)</field>
+		<field type="float" name="next_yaw">Next yaw angle (rad)</field>
+		<field type="float" name="next_yawspeed">Next yaw rate (rad/s)</field>
+		<field type="float" name="next_loiter_radius">Next loiter radius (meters)</field>
+		<field type="float" name="next_acceptance_radius">Next waypoint acceptance radius (meters)</field>
+		<field type="float" name="next_cruising_speed">Next cruising speed (m/s)</field>
+		<field type="float" name="next_cruising_throttle">Next cruising throttle (0-1)</field>
+		<field type="uint8_t" name="next_type">Next setpoint type</field>
+		<field type="uint8_t" name="next_valid">Next setpoint valid flag</field>
+		<field type="uint8_t" name="next_yaw_valid">Next yaw valid flag</field>
+		<field type="uint8_t" name="next_yawspeed_valid">Next yaw rate valid flag</field>
+		<field type="uint8_t" name="next_loiter_ccw">Next loiter direction (1=CCW)</field>
+		<field type="uint8_t" name="next_gliding_enabled">Next gliding enabled flag</field>
+		<field type="uint8_t" name="next_disable_weather_vane">Disable weather vane for next setpoint</field>
+
+		<!-- Common Timestamp -->
+		<field type="uint64_t" name="timestamp_position_setpoint_triplet">Setpoint triplet timestamp</field>
+	</message>
+	<message id="20003" name="LIDAR_PATH_PLANNING_REFERENCE_DATA">
+		<description>Reference position, attitude quaternion, and control input for LIDAR path planning</description>
+
+		<field type="uint64_t" name="timestamp">Timestamp (microseconds since boot)</field>
+		<field type="float" name="x_ref">Reference X position (meters)</field>
+		<field type="float" name="y_ref">Reference Y position (meters)</field>
+		<field type="float" name="z_ref">Reference Z position (meters)</field>
+		<field type="float[4]" name="q_ref">Reference Attitude quaternion (w, x, y, z)</field>
+		<field type="float" name="u_ref">Control input reference</field>
+	</message>
+
+    </messages>
+</mavlink>
